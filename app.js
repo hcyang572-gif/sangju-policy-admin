@@ -1803,8 +1803,8 @@ async function doGuestLogin() {
   paintGuestGate();
   const gb = $("#guestBtn");
   if (gb) gb.addEventListener("click", doGuestLogin);
-  // 로그인 화면 유지 — 키보드 이용자가 바로 입력할 수 있게 첫 칸에 초점(KWCAG 6.4.3)
-  try { $("#email").focus(); } catch (e) {}
+  // 로그인 화면 유지 — 이메일은 시연용 기본값이 채워져 있으므로 비밀번호 칸에 초점(KWCAG 6.4.3)
+  try { ($("#email").value ? $("#pw") : $("#email")).focus(); } catch (e) {}
 })();
 
 // 세션이 끊기면(만료·토큰 갱신 실패·다른 곳에서 로그아웃) 로그인 화면으로 되돌린다.
